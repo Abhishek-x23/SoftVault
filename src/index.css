@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+--font-sans: "Poppins", "Inter", ui-sans-serif, system-ui, sans-serif;
+/* --font-sans: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif; */
+  /* --font-sans: "Inter", "SF Pro Display", ui-sans-serif, system-ui, sans-serif; */
+    --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-brand: #F97316;
+  --color-surface: #050505;
+  --color-surface-soft: #0a0a0a;
+  --color-border: rgba(255, 255, 255, 0.05);
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-[#a1a1aa] font-sans selection:bg-brand/30 selection:text-white antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  .heading-italic {
+    @apply font-display font-bold italic tracking-tighter text-white uppercase;
+  }
+}
+
+@layer components {
+  .cyber-card {
+    @apply bg-white/[0.02] border border-white/5 rounded-sm relative overflow-hidden backdrop-blur-sm transition-all duration-300;
+  }
+
+  .cyber-card::after {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-br from-white/[0.05] to-transparent opacity-0 transition-opacity duration-500 pointer-events-none;
+  }
+
+  .cyber-card:hover {
+    @apply border-white/10 -translate-y-0.5;
+  }
+
+  .cyber-card:hover::after {
+    @apply opacity-100;
+  }
+
+  .btn-primary {
+    @apply relative px-8 py-3 bg-brand text-black text-[11px] font-bold uppercase tracking-[0.2em] rounded-sm transition-all duration-300 flex items-center justify-center gap-2 hover:bg-[#fb923c] hover:scale-[1.02] hover:shadow-[0_0_20px_rgba(249,115,22,0.3)] active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply px-8 py-3 bg-white/[0.03] border border-white/10 text-white text-[11px] font-bold uppercase tracking-[0.2em] rounded-sm transition-all duration-300 flex items-center justify-center gap-2 hover:bg-white/10 hover:border-white/20 active:scale-[0.98];
+  }
+
+  .input-field {
+    @apply w-full bg-black/40 border border-white/10 rounded-sm px-4 py-3 text-sm text-white placeholder:text-gray-600 focus:outline-none focus:border-brand/40 focus:bg-black/60 transition-all font-mono;
+  }
+
+  .scanline-overlay {
+    @apply pointer-events-none fixed inset-0 z-50 overflow-hidden;
+    background: linear-gradient(to bottom, transparent 50%, rgba(249, 115, 22, 0.015) 50%);
+    background-size: 100% 4px;
+    opacity: 0.1;
+  }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+@keyframes pulse-glow {
+  0% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+  100% { opacity: 0.3; }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s infinite;
+}
